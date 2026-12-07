@@ -217,7 +217,7 @@ importers:
         version: 1.2.0(@biomejs/biome@2.6.2)(vitest@3.2.6)
       '@sablier/price-data':
         specifier: github:sablier-labs/price-data#main
-        version: https://codeload.github.com/sablier-labs/price-data/tar.gz/6604c5e3ee9f67eacddaf9d922cf83907cab81fd
+        version: https://codeload.github.com/sablier-labs/price-data/tar.gz/56ecbd32e2fdbaee5b49355148c5d0f58a9da04b
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
@@ -1469,8 +1469,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sablier/price-data@https://codeload.github.com/sablier-labs/price-data/tar.gz/6604c5e3ee9f67eacddaf9d922cf83907cab81fd':
-    resolution: {gitHosted: true, integrity: sha512-sf7jr70lWG4NzR2gFFdi5l5QsoPbq6REUHOeBfJ82WJTI2p0OnV1IzI/wwuApn/9eNaM+5KDWktTzAQjvitgVw==, tarball: https://codeload.github.com/sablier-labs/price-data/tar.gz/6604c5e3ee9f67eacddaf9d922cf83907cab81fd}
+  '@sablier/price-data@https://codeload.github.com/sablier-labs/price-data/tar.gz/56ecbd32e2fdbaee5b49355148c5d0f58a9da04b':
+    resolution: {gitHosted: true, integrity: sha512-Fwfhdpunid5EGfDdjjeN2Ox10eHR4QwQvL+Jj/yzVfu6uUifvnBhlnAn1b9E7LY//eNc9XyC2Yh3zQVRLsgFXg==, tarball: https://codeload.github.com/sablier-labs/price-data/tar.gz/56ecbd32e2fdbaee5b49355148c5d0f58a9da04b}
     version: 1.0.0
     engines: {node: '>=22'}
 
@@ -5267,7 +5267,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.61.0':
     optional: true
 
-  '@sablier/price-data@https://codeload.github.com/sablier-labs/price-data/tar.gz/6604c5e3ee9f67eacddaf9d922cf83907cab81fd': {}
+  '@sablier/price-data@https://codeload.github.com/sablier-labs/price-data/tar.gz/56ecbd32e2fdbaee5b49355148c5d0f58a9da04b': {}
 
   '@scure/base@1.1.9': {}
 
