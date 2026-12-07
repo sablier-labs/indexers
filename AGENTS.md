@@ -63,6 +63,8 @@ under `### Removed` without a **Breaking** marker, and do not use `!` or `BREAKI
 
 ## Releases
 
+Before updating the exact `sablier` dependency, verify that the new SDK includes every actively indexed chain.
+
 npm publishing runs only in `.github/workflows/release.yml` through npm trusted publishing in staged mode. Never run
 `npm publish`, `npm stage approve`, or `npm stage reject` locally. To ship an update, bump the version and changelog,
 commit, create the annotated tag `vX.Y.Z` (prerelease: `vX.Y.Z-beta.N`), push the commit, then push the tag with
