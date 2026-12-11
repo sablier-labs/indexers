@@ -70,6 +70,11 @@ cached input.
   fallback ran.
 - Do not commit a forex cache. The rate of a recent date can change.
 
+Fees indexed live keep their fiat values from that moment: the CoinGecko spot price for the current day and the last
+published ECB rate. A new deployment recomputes them from final daily prices. Sablier accounting therefore redeploys
+after each month end before it records that month's fees; do not record fiat values from a deployment that synced the
+month live.
+
 To refresh the call-trace cache, run `just cache-export [deployment]` in `envio/analytics`, then commit the file.
 
 - The handlers record each trace result in a `CallTrace` row. The recipe reads these rows from a synced hosted
