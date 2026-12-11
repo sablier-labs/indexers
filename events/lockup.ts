@@ -70,11 +70,23 @@ function lockup(version: Sablier.Version.Lockup): Model.Event[] {
 }
 
 /**
+ * A `withdrawMultiple` call whose withdrawals all fail emits only `InvalidWithdrawalInWithdrawMultiple`, yet the
+ * contract keeps the fee sent with it. Only the Analytics indexer needs this event.
+ */
+function payableLockup(version: Sablier.Version.Lockup): Model.Event[] {
+  const contractName = contracts.names.SABLIER_LOCKUP;
+  return [
+    ...lockup(version),
+    get(version, contractName, "InvalidWithdrawalInWithdrawMultiple", ["analytics"]),
+  ];
+}
+
+/**
  * Lockup v2.0 had a `CollectFees` event that is indexed only in the Analytics indexer.
  */
 function lockupV2_0(): Model.Event[] {
   const contractName = contracts.names.SABLIER_LOCKUP;
-  return [...lockup("v2.0"), get("v2.0", contractName, "CollectFees", ["analytics"])];
+  return [...payableLockup("v2.0"), get("v2.0", contractName, "CollectFees", ["analytics"])];
 }
 
 const lockupEvents: Model.EventMap = {
@@ -93,8 +105,8 @@ const lockupEvents: Model.EventMap = {
   },
   [contracts.names.SABLIER_LOCKUP]: {
     "v2.0": lockupV2_0(),
-    "v3.0": lockup("v3.0"),
-    "v4.0": lockup("v4.0"),
+    "v3.0": payableLockup("v3.0"),
+    "v4.0": payableLockup("v4.0"),
   },
 } as const;
 

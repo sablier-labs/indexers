@@ -39,6 +39,11 @@ Contract.Lockup.Lockup_v2_0.CollectFees.handler(async ({ context, event }) => {
   });
 });
 
+// The withdrawals failed, but the contract kept the fee. No minimum applies to a failed withdrawal.
+Contract.Lockup.Lockup_v2_0.InvalidWithdrawalInWithdrawMultiple.handler(async ({ context, event }) => {
+  await Store.Fees.createOrUpdate(context, event, FeePolicies.voluntaryContract);
+});
+
 Contract.Lockup.Lockup_v2_0.RenounceLockupStream.handler(async ({ context, event }) => {
   await Store.User.createOrUpdate(context, event, [event.transaction.from]);
 });

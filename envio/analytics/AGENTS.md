@@ -40,6 +40,11 @@ Pass a policy from `FeePolicies` in `store/fee-resolver.ts` to every `Store.Fees
 | `voluntaryContract`        | Lockup v2.0 and Flow v1.1                          |
 | `preset`                   | Synthetic preset events                            |
 
+- A `withdrawMultiple` whose withdrawals all fail keeps its fee but emits only `InvalidWithdrawalInWithdrawMultiple`.
+  Its handlers use the voluntary policy of their release: no minimum applies to a failed withdrawal.
+- A payable call that emits no Sablier event, such as Flow `transferTokens`, keeps any value sent with it. No handler
+  sees that value. It shows up only as `FeeCollection.unattributed` after a sweep, or for the comptroller ledger as
+  on-chain balance above `attributed - collected`.
 - When you add a policy, set `minFee` only if the contract rejects a lower `msg.value` for that call.
 - Set `ledger` to the place where the release keeps its fees until a sweep: `contract` or `comptroller`.
 - The store records at most one `FeeTransaction` for each transaction and contract pair.

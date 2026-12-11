@@ -266,6 +266,7 @@ export namespace Contract {
       "CreateLockupDynamicStream",
       "CreateLockupLinearStream",
       "CreateLockupTranchedStream",
+      "InvalidWithdrawalInWithdrawMultiple",
     ] as const);
 
     /* -------------------------------------------------------------------------- */
@@ -276,6 +277,7 @@ export namespace Contract {
       "CreateLockupDynamicStream",
       "CreateLockupLinearStream",
       "CreateLockupTranchedStream",
+      "InvalidWithdrawalInWithdrawMultiple",
     ] as const);
 
     /* -------------------------------------------------------------------------- */
@@ -286,6 +288,7 @@ export namespace Contract {
       "CreateLockupDynamicStream",
       "CreateLockupLinearStream",
       "CreateLockupTranchedStream",
+      "InvalidWithdrawalInWithdrawMultiple",
     ] as const);
   }
 }
