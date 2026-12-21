@@ -10,6 +10,7 @@ The format is based on [Common Changelog](https://common-changelog.org/), and th
 > Starting with v7.2.0, removing a chain is not considered a breaking change, since networks can shut down outside our
 > control.
 
+[7.4.0]: https://github.com/sablier-labs/indexers/compare/v7.3.1...v7.4.0
 [7.3.1]: https://github.com/sablier-labs/indexers/compare/v7.3.0...v7.3.1
 [7.3.0]: https://github.com/sablier-labs/indexers/compare/v7.2.0...v7.3.0
 [7.2.0]: https://github.com/sablier-labs/indexers/compare/v7.1.0...v7.2.0
@@ -28,12 +29,13 @@ The format is based on [Common Changelog](https://common-changelog.org/), and th
 [1.0.0]: https://github.com/sablier-labs/indexers/releases/tag/v1.0.0
 [4716449]: https://github.com/sablier-labs/indexers/commit/4716449e
 
-## Unreleased
+## [7.4.0] - 2026-12-21
 
 ### Removed
 
 - Remove Blast (chain ID `81457`) from `envioChains` and the Envio `airdrops` and `streams` registries.
-  `getIndexerEnvio` and `getIndexer` with `vendor: "envio"` now return `undefined` for Blast.
+  `getIndexerEnvio` and `getIndexer` with `vendor: "envio"` now return `undefined` for Blast. The shared endpoints
+  retain its history through block 42,249,449 ([523d2c9](https://github.com/sablier-labs/indexers/commit/523d2c94)).
 
 ## [7.3.1] - 2026-12-07
 
