@@ -2,6 +2,7 @@
 
 import { mainnet, sei, sepolia, unichain } from "sablier/evm/chains";
 import { describe, expect, it, vi } from "vitest";
+import analytics from "../../envio/analytics/presets/blast.json" with { type: "json" };
 import { loadBlastSnapshot } from "../../envio/common/blast.js";
 import { envioChains } from "../../src/indexers/envio.js";
 import { getIndexerEnvio } from "../../src/indexers/getters.js";
@@ -101,9 +102,7 @@ describe("Blast retirement", () => {
   );
 
   it("keeps analytics scalars and relationship IDs in their original Envio types", () => {
-    const data = loadBlastSnapshot<Snapshot>(
-      new URL("../../envio/analytics/presets/blast.json.gz", import.meta.url)
-    );
+    const data = loadBlastSnapshot<Snapshot>(analytics);
     expect(counts(data)).toEqual({
       AirdropCampaign: 3,
       CallTrace: 56,

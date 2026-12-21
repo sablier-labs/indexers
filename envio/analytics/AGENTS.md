@@ -62,9 +62,9 @@ attribute. A negative value means that attributed fees are not swept yet, or tha
 
 ## Blast history
 
-The Ethereum `Preset` handler restores retired Blast (81457) from `presets/blast.json.gz` after LightLink, outside
-preload. Keep the production rows intact, including fee sources, fiat values, traces, collection reconciliation and
-final ledgers. Never resolve Blast through the SDK, call effects, reprice fees or attribute them to the ledger again.
+The Ethereum `Preset` handler restores retired Blast (81457) from `presets/blast.json` after LightLink, outside preload.
+Keep the production rows intact, including fee sources, fiat values, traces, collection reconciliation and final
+ledgers. Never resolve Blast through the SDK, call effects, reprice fees or attribute them to the ledger again.
 
 Merge only unseen transactions into shared daily totals. Add the precise fiat display strings before rounding. Count
 each lowercase address once per UTC month across all chains and keep its earliest activity timestamp, even if a live

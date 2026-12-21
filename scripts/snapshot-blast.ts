@@ -73,8 +73,7 @@ for (const indexer of ["airdrops", "analytics", "streams"]) {
   }
 
   const destination = indexer === "analytics" ? join(root, "presets") : root;
-  writeFileSync(
-    join(destination, "blast.json.gz"),
-    gzipSync(JSON.stringify(snapshot), { level: 9 })
-  );
+  // Envio Cloud packages imported JSON but omits standalone gzip files.
+  const gzipBase64 = gzipSync(JSON.stringify(snapshot), { level: 9 }).toString("base64");
+  writeFileSync(join(destination, "blast.json"), `${JSON.stringify({ gzipBase64 }, null, 2)}\n`);
 }

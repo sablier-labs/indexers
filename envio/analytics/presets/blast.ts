@@ -1,6 +1,7 @@
 import { loadBlastSnapshot } from "../../common/blast.js";
 import type { Entity, HandlerContext } from "../bindings.js";
 import { Store } from "../store/index.js";
+import blast from "./blast.json";
 
 const expectedRows = {
   AirdropCampaign: 3,
@@ -19,7 +20,7 @@ const tables = Object.keys(expectedRows) as Table[];
 
 /** Restore chain-scoped rows verbatim. Only shared aggregates need to be rebuilt. */
 export async function initializeBlastData(context: HandlerContext): Promise<void> {
-  const snapshot = loadBlastSnapshot<Snapshot>(new URL("./blast.json.gz", import.meta.url));
+  const snapshot = loadBlastSnapshot<Snapshot>(blast);
   for (const table of tables) {
     const rows = snapshot[table];
     const ids = new Set(rows.map((row) => row.id));

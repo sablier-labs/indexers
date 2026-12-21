@@ -47,7 +47,8 @@ chains. Replay requires no Blast RPC, metadata lookups or price requests.
 
 To rebuild the snapshots from the original exports, run `pnpm tsx scripts/snapshot-blast.ts <export-directory>` from the
 repository root. The script reads `airdrops.json`, `analytics.json` and `streams.json`, validates the block and entity
-fields, and tags `BigInt` and `Timestamp` values using each tracked Envio schema. Run
+fields, and tags `BigInt` and `Timestamp` values using each tracked Envio schema. Each handler imports a JSON file
+containing the base64-encoded gzip data so Envio Cloud includes it in the runtime image. Run
 `just test tests/envio/blast.test.ts` to check the packaged data.
 
 ## Envio Cloud releases
