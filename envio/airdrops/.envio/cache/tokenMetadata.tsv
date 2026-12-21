@@ -320,8 +320,6 @@ id	output
 [80094,"0x7dcc39b4d1c53cb31e1abc0e358b43987fef80f7"]	{"decimals":18,"name":"Wrapped eETH","symbol":"weETH"}
 [80094,"0xf3db6e7a53db2e6dc5a219fcf70a82f2afa16738"]	{"decimals":18,"name":"ERC20Faucet","symbol":"FAU-ERC20"}
 [80094,"0xf983a617da60e88c112d52f00f9fab17851d2fef"]	{"decimals":18,"name":"ERC20Faucet","symbol":"FAU-ERC20"}
-[81457,"0x992827bd2510ee0f5a7f6d2175216b1719b2f55f"]	{"decimals":18,"name":"Test","symbol":"TEST"}
-[81457,"0xf983a617da60e88c112d52f00f9fab17851d2fef"]	{"decimals":18,"name":"ERC20Faucet","symbol":"FAU-ERC20"}
 [84532,"0x036cbd53842c5426634e7929541ec2318f3dcf7e"]	{"decimals":6,"name":"USDC","symbol":"USDC"}
 [84532,"0x08f56e26ae3854fc8001e49b09ce7e0224613fd9"]	{"decimals":18,"name":"testing testing","symbol":"$TSTN"}
 [84532,"0x20e3d5abce6a1d2c2715fbfc8932edd63fd16613"]	{"decimals":18,"name":"KEYNOTE-test","symbol":"KEY"}

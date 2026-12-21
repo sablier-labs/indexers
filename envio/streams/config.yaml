@@ -961,44 +961,6 @@ chains:
       - address: "0x2455c72a4afe3b0e2b26b5efd7f8effe6b828c90"
         name: "SablierLockup_v4_0"
         start_block: 18365748
-  - id: 81457
-    start_block: 243844
-    rpc:
-      - for: "fallback"
-        initial_block_interval: 2000
-        interval_ceiling: 2000
-        url: "https://rpc.blast.io"
-    contracts:
-      - address: "0xfdac2799644141856e20e021ac06f231cafc731f"
-        name: "SablierFlow_v1_0"
-        start_block: 12259771
-      - address: "0x16b50eb5eaef0366f1a4da594e2a8c8943a297e0"
-        name: "SablierFlow_v1_1"
-        start_block: 14596787
-      - address: "0x13ce2ca4602d5d1dd323014cd5a4e8414d310a06"
-        name: "SablierFlow_v2_0"
-        start_block: 25403293
-      - address: "0xdf578c2c70a86945999c65961417057363530a1c"
-        name: "SablierV2LockupDynamic_v1_1"
-        start_block: 243844
-      - address: "0xcb099efc90e88690e287259410b9ae63e1658cc6"
-        name: "SablierV2LockupLinear_v1_1"
-        start_block: 243845
-      - address: "0xa705de617673e2fe63a4ea0e58c26897601d32a5"
-        name: "SablierV2LockupDynamic_v1_2"
-        start_block: 5689100
-      - address: "0x9b1468d29b4a5869f00c92517c57f8656e928b93"
-        name: "SablierV2LockupLinear_v1_2"
-        start_block: 5689100
-      - address: "0x91fb72e5297e2728c10fde73bde74a4888a68570"
-        name: "SablierV2LockupTranched_v1_2"
-        start_block: 5689101
-      - address: "0xdbb6e9653d7e41766712db22eb08ed3f21009fdd"
-        name: "SablierLockup_v2_0"
-        start_block: 14593162
-      - address: "0xcd16d89cc79ab0b52717a46b8a3f73e61014c7dc"
-        name: "SablierLockup_v3_0"
-        start_block: 25347901
   - id: 84532
     start_block: 7545175
     rpc:

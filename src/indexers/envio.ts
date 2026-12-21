@@ -39,7 +39,6 @@ const SUPPORTED_CHAINS = [
   get(chains.arbitrum.id),
   get(chains.avalanche.id),
   get(chains.base.id),
-  get(chains.blast.id),
   get(chains.berachain.id),
   get(chains.bsc.id),
   get(chains.chiliz.id, { hypersync: "chiliz" }),

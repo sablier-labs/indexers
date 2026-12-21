@@ -4354,55 +4354,6 @@ id	output
 [80094,"0xab281bbc2bc34a1f202ddff17ffd1c00edf73f3a"]	{"decimals":18,"name":"Test Token","symbol":"TST"}
 [80094,"0xc0d1ac00a30fa4e30e44afc7313d6312c87e21df"]	{"decimals":18,"name":"Kodiak token","symbol":"KDK"}
 [80094,"0xf3db6e7a53db2e6dc5a219fcf70a82f2afa16738"]	{"decimals":18,"name":"ERC20Faucet","symbol":"FAU-ERC20"}
-[81457,"0x0cc8060997a911b981923af14a62888054b2b5cc"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0x0eb10a59a7f40e2138ad7cd2066c9605ce66abf6"]	{"decimals":18,"name":"2","symbol":"2"}
-[81457,"0x11f4177fd8284a175300d25c79d3dc858ff05343"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0x129ed667bf8c065fe5f66c9b44b7cb0126d85cc3"]	{"decimals":18,"name":"AIWAIFU","symbol":"$WAI"}
-[81457,"0x1378fb909271123dba71e1d87492656ae41695c7"]	{"decimals":18,"name":"c","symbol":"c"}
-[81457,"0x180593d719b7f410f68a0a759e45b8552502aacf"]	{"decimals":18,"name":"1","symbol":"1"}
-[81457,"0x1c182c6efe9251599a50ce2f62f410b1e90ac127"]	{"decimals":18,"name":"Foo2","symbol":"FOO2"}
-[81457,"0x20fe91f17ec9080e3cac2d688b4ecb48c5ac3a9c"]	{"decimals":18,"name":"YES","symbol":"YES"}
-[81457,"0x2b7414d62cac9f9a7c929a588167b6421ad44fd5"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0x2cf491e244867d8ef00f725721e1bface91d20a2"]	{"decimals":18,"name":"SPAC","symbol":"SPAC"}
-[81457,"0x310787cae684e03b186027d4d07b54ce05b6a62f"]	{"decimals":18,"name":"Nsp","symbol":"Nsp"}
-[81457,"0x32c09c5249eb7f2fcb987e145a414ba6525a7274"]	{"decimals":18,"name":"Foo","symbol":"FOO"}
-[81457,"0x331367890d35ccf3163f387e166fc86edae9ad16"]	{"decimals":18,"name":"village","symbol":"village"}
-[81457,"0x34a99a2eb955fb8cf92a91393b3587af0b534b3c"]	{"decimals":18,"name":"Test","symbol":"Test"}
-[81457,"0x42e12d42b3d6c4a74a88a61063856756ea2db357"]	{"decimals":18,"name":"Orbit Protocol","symbol":"ORBIT"}
-[81457,"0x4300000000000000000000000000000000000003"]	{"decimals":18,"name":"USDB","symbol":"USDB"}
-[81457,"0x4300000000000000000000000000000000000004"]	{"decimals":18,"name":"Wrapped Ether","symbol":"WETH"}
-[81457,"0x45d68f3a6a2d87cfc97087e614b21b1352be1c28"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0x4e75f53c71f0ae42c400f1aa5aa5bae326deb763"]	{"decimals":18,"name":"Wood","symbol":"Wood"}
-[81457,"0x5367b2920b774d0ffc26d4474a92c20302cf9a52"]	{"decimals":18,"name":"Ak food","symbol":"Ak food"}
-[81457,"0x5ffd9ebd27f2fcab044c0f0a26a45cb62fa29c06"]	{"decimals":18,"name":"PacMoon","symbol":"PAC"}
-[81457,"0x645e974738be5518b73053df0e3223dcca9f0052"]	{"decimals":18,"name":"TestToken","symbol":"TEST"}
-[81457,"0x67fa2887914fa3729e9eed7630294fe124f417a0"]	{"decimals":18,"name":"Yield Token","symbol":"YIELD"}
-[81457,"0x6a69722a232db704aa85e01652fcb0b9dfcfd506"]	{"decimals":18,"name":"FOO","symbol":"FOO"}
-[81457,"0x6f95db5198ac083bd5411e72844665059a0c4e22"]	{"decimals":18,"name":"Cake","symbol":"Cake"}
-[81457,"0x7135b32e9903bdb4e19a8b1d22fc2038964b8451"]	{"decimals":18,"name":"EARLY Token","symbol":"EARLY"}
-[81457,"0x7a68aad6f23c017488ffce0d05ffefc587fcc44d"]	{"decimals":18,"name":"BLAH","symbol":"BLAH"}
-[81457,"0x91ff700cc4f10c74e35f72ff8d22870961cc195a"]	{"decimals":18,"name":"UPGRD","symbol":"UPGRD"}
-[81457,"0x970e698ceb494b8d7ef9bda37c33ddfb8151b71b"]	{"decimals":18,"name":"Ssss","symbol":"Ssss"}
-[81457,"0x9794729939a82faf16cb259e1d15b9991bf8577b"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0x992827bd2510ee0f5a7f6d2175216b1719b2f55f"]	{"decimals":18,"name":"Test","symbol":"TEST"}
-[81457,"0x9a5dd625d271a540bef2a0135458d6cfc67dc0c5"]	{"decimals":18,"name":"yard","symbol":"yard"}
-[81457,"0xa027a3a04b44f79560153234e999b17c88e22db9"]	{"decimals":18,"name":"Particle","symbol":"PTC"}
-[81457,"0xa848b7ab289057aaaca680c880992026a58bcfe0"]	{"decimals":18,"name":"Neeeew testttttt","symbol":"Neeeew testttttt"}
-[81457,"0xadc0e51476f6a483e65d2a379ebb0a4ac68852e9"]	{"decimals":18,"name":"R0AR TOKEN","symbol":"1R0R"}
-[81457,"0xb4514bd795aa6a3ae36a485aab4e2c1ee93322fe"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0xb9e50546db9acab0e2356b662be010a24c2d47cd"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0xc639b8968565799bbf25ea9092797ce65c7ef5ea"]	{"decimals":18,"name":"NEWGOV","symbol":"NEWGOV"}
-[81457,"0xc8f7bf82a6090c6556702ac4821920b9e9555e0b"]	{"decimals":18,"name":"Lee sun sin","symbol":"Lee sun sin"}
-[81457,"0xcbcbe608f6ff9c64f764932772587d3637ca0e3e"]	{"decimals":18,"name":"Foo1","symbol":"FOO1"}
-[81457,"0xd0bb718f2ac43028afb45a0c2e8b65c9863cb041"]	{"decimals":18,"name":"Thruster LP","symbol":"T-LP"}
-[81457,"0xd4af2bd2cac6bb9aec4a902760d9de40ee7deeae"]	{"decimals":18,"name":"fox","symbol":"fox"}
-[81457,"0xd582879453337bd149ae53ec2092b0af5281d1d7"]	{"decimals":18,"name":"GLORY","symbol":"GLORY"}
-[81457,"0xdbb905bec0a0051abe4dc4041261740cdaf1e7e3"]	{"decimals":18,"name":"gov test","symbol":"gov test"}
-[81457,"0xe36072dd051ce26261bf50cd966311cab62c596e"]	{"decimals":18,"name":"Thruster","symbol":"THRUST"}
-[81457,"0xee339937616b069ed68dc6cd2d7ff3968e1c13bf"]	{"decimals":18,"name":"AUTORECALL","symbol":"AUTORECALL"}
-[81457,"0xf16c2b8e763287c02068c1cdcac2c4ea615e1564"]	{"decimals":18,"name":"AMM","symbol":"AMM"}
-[81457,"0xf4c91be578dc234eab904963bf1d2eb55dae5313"]	{"decimals":18,"name":"UNO","symbol":"UNO"}
-[81457,"0xf77dd21c5ce38ac08786be35ef1d1dec1a6a15f3"]	{"decimals":18,"name":"YOLO","symbol":"YOLO"}
 [84532,"0x01325eb114db5a03e754a7f8bcb79764a008fa58"]	{"decimals":18,"name":"tesdesignlagi","symbol":"tdl"}
 [84532,"0x030996ec60617fe293b4a51c97be0973c9ecdf33"]	{"decimals":18,"name":"toby","symbol":"toby"}
 [84532,"0x032ae0e4e324bc9ec37b6b1e725d4d16f2cb74b5"]	{"decimals":6,"name":"USD Coin (Mock)","symbol":"USDC"}

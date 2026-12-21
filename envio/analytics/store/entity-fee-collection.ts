@@ -73,17 +73,12 @@ export async function create(
     unattributed = await FeeLedger.collect(context, event.chainId, key, amount);
   }
 
-  const amountFormatted = formatEther(amount);
-
-  // Update daily aggregates
-  upsertFeeCollection(context, entities, event, { amount, currency });
-
   // Create transaction entity
   const transaction: Entity<"FeeCollection"> = {
     admin,
     airdropCampaign,
     amount,
-    amountDisplay: amountFormatted,
+    amountDisplay: formatEther(amount),
     block: BigInt(event.block.number),
     caller: event.transaction.from || "",
     chainId: BigInt(event.chainId),
@@ -98,6 +93,7 @@ export async function create(
     unattributed,
   };
 
+  context.FeeCollectionDaily.set(addCollectionDaily(entities.feeCollection, transaction));
   context.FeeCollection.set(transaction);
 }
 
@@ -126,35 +122,18 @@ async function loadEntities(
   };
 }
 
-function upsertFeeCollection(
-  context: HandlerContext,
-  entities: LoadedEntities,
-  event: Envio.Event,
-  params: { amount: bigint; currency: string }
-): void {
-  let { feeCollection } = entities;
-  const { feeCollectionId } = entities;
-  const { amount, currency } = params;
-
-  const date = getDate(event.block.timestamp);
-
-  if (feeCollection) {
-    const newAmount = feeCollection.amount + amount;
-    feeCollection = {
-      ...feeCollection,
-      amount: newAmount,
-      amountDisplay: formatEther(newAmount),
-    };
-  } else {
-    feeCollection = {
-      amount,
-      amountDisplay: formatEther(amount),
-      currency,
-      date,
-      dateTimestamp: getDateTimestamp(event.block.timestamp),
-      id: feeCollectionId,
-    };
-  }
-
-  context.FeeCollectionDaily.set(feeCollection);
+export function addCollectionDaily(
+  daily: Entity<"FeeCollectionDaily"> | undefined,
+  tx: Entity<"FeeCollection">
+): Entity<"FeeCollectionDaily"> {
+  const amount = (daily?.amount ?? 0n) + tx.amount;
+  const timestamp = tx.timestamp.getTime() / 1000;
+  return {
+    amount,
+    amountDisplay: formatEther(amount),
+    currency: tx.currency,
+    date: daily?.date ?? getDate(timestamp),
+    dateTimestamp: daily?.dateTimestamp ?? getDateTimestamp(timestamp),
+    id: tx.daily_id,
+  };
 }

@@ -2,7 +2,7 @@
  * @see {@link: file://./../analytics.graphql}
  */
 import type { Envio } from "../../common/bindings.js";
-import { getMonth, getMonthTimestamp, getTimestamp } from "../../common/time.js";
+import { getMonthTimestamp, getTimestamp } from "../../common/time.js";
 import type { Entity, HandlerContext } from "../bindings.js";
 import { Id } from "../helpers/index.js";
 
@@ -11,45 +11,41 @@ export async function trackMonthlyActiveUser(
   event: Envio.Event,
   userAddress: string
 ): Promise<void> {
-  const month = getMonth(event.block.timestamp);
-
-  // Check if this user+month combination has already been counted (persistent check)
-  const activityId = Id.userActivityMonth(userAddress, event.block.timestamp);
-  const existingActivity = await context.UserActivityMonth.get(activityId);
-
-  if (existingActivity) {
-    // This user was already counted for this month
+  const activity = createActivity(userAddress, getTimestamp(event.block.timestamp));
+  const existing = await context.UserActivityMonth.get(activity.id);
+  if (existing) {
+    // Presets and live chains can arrive out of chronological order.
+    if (activity.firstActivityTimestamp < existing.firstActivityTimestamp) {
+      context.UserActivityMonth.set(activity);
+    }
     return;
   }
 
-  // Load the monthly entity
-  const monthlyId = Id.usersActiveMonthly(event.block.timestamp);
-  let monthly = await context.UsersActiveMonthly.get(monthlyId);
+  const monthly = await context.UsersActiveMonthly.get(activity.month);
+  context.UsersActiveMonthly.set(addActiveUser(monthly, activity));
+  context.UserActivityMonth.set(activity);
+}
 
-  if (monthly) {
-    // Increment the count
-    monthly = {
-      ...monthly,
-      count: monthly.count + 1n,
-    };
-    context.UsersActiveMonthly.set(monthly);
-  } else {
-    // Create new monthly entity
-    const monthlyEntity: Entity<"UsersActiveMonthly"> = {
-      count: 1n,
-      id: monthlyId,
-      month,
-      monthTimestamp: getMonthTimestamp(event.block.timestamp),
-    };
-    context.UsersActiveMonthly.set(monthlyEntity);
-  }
-
-  // Create the activity record to prevent double-counting
-  const activityEntity: Entity<"UserActivityMonth"> = {
-    firstActivityTimestamp: getTimestamp(event.block.timestamp),
-    id: activityId,
-    month,
+export function createActivity(userAddress: string, timestamp: Date): Entity<"UserActivityMonth"> {
+  const seconds = timestamp.getTime() / 1000;
+  return {
+    firstActivityTimestamp: timestamp,
+    id: Id.userActivityMonth(userAddress, seconds),
+    month: Id.usersActiveMonthly(seconds),
     userAddress: userAddress.toLowerCase(),
   };
-  context.UserActivityMonth.set(activityEntity);
+}
+
+export function addActiveUser(
+  monthly: Entity<"UsersActiveMonthly"> | undefined,
+  activity: Entity<"UserActivityMonth">
+): Entity<"UsersActiveMonthly"> {
+  return {
+    count: (monthly?.count ?? 0n) + 1n,
+    id: activity.month,
+    month: activity.month,
+    monthTimestamp:
+      monthly?.monthTimestamp ??
+      getMonthTimestamp(activity.firstActivityTimestamp.getTime() / 1000),
+  };
 }

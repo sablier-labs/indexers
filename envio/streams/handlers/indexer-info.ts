@@ -1,4 +1,6 @@
 import { indexer } from "envio";
+import { mainnet } from "viem/chains";
+import { restorePublicBlast } from "../../common/blast.js";
 import { fetchBlockTimestamp } from "../../common/effects/index.js";
 import deployment from "../indexer-info.json";
 
@@ -21,6 +23,10 @@ indexer.onBlock(
     }
 
     const chainId = context.chain.id;
+    if (chainId === mainnet.id) {
+      restorePublicBlast(context, new URL("../blast.json.gz", import.meta.url));
+    }
+
     const deployedAt =
       deployment.deployedAt === null
         ? await context.effect(fetchBlockTimestamp, { blockNumber: block.number, chainId })

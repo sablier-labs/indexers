@@ -4,6 +4,7 @@
  */
 
 import { indexer } from "envio";
+import { initializeBlastData } from "./blast.js";
 import { initializeLightLinkData } from "./lightlink/lightlink.js";
 
 indexer.onBlock(
@@ -29,7 +30,8 @@ indexer.onBlock(
       return;
     }
 
-    // Initialize LightLink data
+    // Both presets update shared daily fees and monthly activity.
     await initializeLightLinkData(context);
+    await initializeBlastData(context);
   }
 );

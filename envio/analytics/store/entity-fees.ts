@@ -102,17 +102,16 @@ export async function createOrUpdate(
     const usdValue = toDecimalString(priceUSD * msgValueNum);
     const gbpValue = toDecimalString(Number(usdValue) / gbpExchangeRate);
 
-    // Update fee entities.
-    upsertFiatFeesDaily(context, entities, event, { date, gbpValue, usdValue });
-    upsertCryptoFeesDaily(context, entities, event, {
-      amount: fee.amount,
+    const transaction = createFeeTx(entities, event, {
       currency,
-      date,
+      fee,
+      gbpValue,
       msgValue,
+      usdValue,
     });
-
-    // Create fee transaction entities.
-    createFeeTx(context, entities, event, { currency, fee, gbpValue, msgValue, usdValue });
+    context.FiatFeesDaily.set(addFiatFeesDaily(entities.dailyFiatFees, transaction));
+    context.CryptoFeesDaily.set(addCryptoFeesDaily(entities.dailyCryptoFees, transaction));
+    context.FeeTransaction.set(transaction);
 
     // Attribute the fee to the ledger it accumulates in until swept.
     if (policy.ledger !== "none") {
@@ -129,7 +128,6 @@ export async function createOrUpdate(
 }
 
 function createFeeTx(
-  context: HandlerContext,
   entities: LoadedEntities,
   event: Envio.Event,
   params: {
@@ -139,11 +137,11 @@ function createFeeTx(
     msgValue: string;
     usdValue: string;
   }
-): void {
+): Entity<"FeeTransaction"> {
   const { feeTxId, dailyFiatFeesId, dailyCryptoFeesId } = entities;
   const { currency, fee, gbpValue, msgValue, usdValue } = params;
 
-  const feeTx: Entity<"FeeTransaction"> = {
+  return {
     amount: fee.amount,
     amountDisplay: msgValue,
     amountDisplayGBP: gbpValue,
@@ -161,8 +159,6 @@ function createFeeTx(
     source: fee.source,
     timestamp: getTimestamp(event.block.timestamp),
   };
-
-  context.FeeTransaction.set(feeTx);
 }
 
 async function loadEntities(context: HandlerContext, event: Envio.Event): Promise<LoadedEntities> {
@@ -186,71 +182,42 @@ async function loadEntities(context: HandlerContext, event: Envio.Event): Promis
   };
 }
 
-function upsertFiatFeesDaily(
-  context: HandlerContext,
-  entities: LoadedEntities,
-  event: Envio.Event,
-  params: { date: string; gbpValue: string; usdValue: string }
-): void {
-  let { dailyFiatFees } = entities;
-  const { dailyFiatFeesId } = entities;
-  const { date, gbpValue, usdValue } = params;
-
-  if (dailyFiatFees) {
-    const newGBPValue = addDecimalStrings(dailyFiatFees.amountDisplayGBP, gbpValue);
-    const newUSDValue = addDecimalStrings(dailyFiatFees.amountDisplayUSD, usdValue);
-    dailyFiatFees = {
-      ...dailyFiatFees,
-      amountDisplayGBP: newGBPValue,
-      amountDisplayUSD: newUSDValue,
-      amountGBP: parseFiatUnits(newGBPValue),
-      amountUSD: parseFiatUnits(newUSDValue),
-    };
-  } else {
-    dailyFiatFees = {
-      amountDisplayGBP: gbpValue,
-      amountDisplayUSD: usdValue,
-      amountGBP: parseFiatUnits(gbpValue),
-      amountUSD: parseFiatUnits(usdValue),
-      date,
-      dateTimestamp: getDateTimestamp(event.block.timestamp),
-      id: dailyFiatFeesId,
-    };
-  }
-
-  context.FiatFeesDaily.set(dailyFiatFees);
+/** Sum the full-precision values before rounding the daily total to cents and pence. */
+export function addFiatFeesDaily(
+  daily: Entity<"FiatFeesDaily"> | undefined,
+  tx: Entity<"FeeTransaction">
+): Entity<"FiatFeesDaily"> {
+  const amountDisplayGBP = daily
+    ? addDecimalStrings(daily.amountDisplayGBP, tx.amountDisplayGBP)
+    : tx.amountDisplayGBP;
+  const amountDisplayUSD = daily
+    ? addDecimalStrings(daily.amountDisplayUSD, tx.amountDisplayUSD)
+    : tx.amountDisplayUSD;
+  return {
+    amountDisplayGBP,
+    amountDisplayUSD,
+    amountGBP: parseFiatUnits(amountDisplayGBP),
+    amountUSD: parseFiatUnits(amountDisplayUSD),
+    date: tx.dailyFiatFees_id,
+    dateTimestamp: daily?.dateTimestamp ?? getDateTimestamp(tx.timestamp.getTime() / 1000),
+    id: tx.dailyFiatFees_id,
+  };
 }
 
-function upsertCryptoFeesDaily(
-  context: HandlerContext,
-  entities: LoadedEntities,
-  event: Envio.Event,
-  params: { amount: bigint; currency: string; date: string; msgValue: string }
-): void {
-  let { dailyCryptoFees } = entities;
-  const { dailyCryptoFeesId } = entities;
-  const { amount, currency, date, msgValue } = params;
-
-  if (dailyCryptoFees) {
-    const newAmount = dailyCryptoFees.amount + amount;
-    dailyCryptoFees = {
-      ...dailyCryptoFees,
-      amount: newAmount,
-      amountDisplay: formatEther(newAmount),
-    };
-  } else {
-    dailyCryptoFees = {
-      amount,
-      amountDisplay: msgValue,
-      currency,
-      dailyFiatFees_id: entities.dailyFiatFeesId,
-      date,
-      dateTimestamp: getDateTimestamp(event.block.timestamp),
-      id: dailyCryptoFeesId,
-    };
-  }
-
-  context.CryptoFeesDaily.set(dailyCryptoFees);
+export function addCryptoFeesDaily(
+  daily: Entity<"CryptoFeesDaily"> | undefined,
+  tx: Entity<"FeeTransaction">
+): Entity<"CryptoFeesDaily"> {
+  const amount = (daily?.amount ?? 0n) + tx.amount;
+  return {
+    amount,
+    amountDisplay: formatEther(amount),
+    currency: tx.currency,
+    dailyFiatFees_id: tx.dailyFiatFees_id,
+    date: tx.dailyFiatFees_id,
+    dateTimestamp: daily?.dateTimestamp ?? getDateTimestamp(tx.timestamp.getTime() / 1000),
+    id: tx.dailyCryptoFees_id,
+  };
 }
 
 function parseFiatUnits(value: string): bigint {

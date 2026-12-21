@@ -34,6 +34,22 @@ The published package exposes two public indexer keys:
 
 `analytics` remains a private Envio target for internal metrics and is not part of the public package surface.
 
+## Blast history
+
+The Envio endpoints still serve Blast history through block 42,249,449 (2026-10-29 21:18:33 UTC). The chain is absent
+from live indexer discovery and sync. To query its history, filter the shared endpoints by `chainId` `"81457"`.
+
+We exported the three synced production indexers on 2026-12-20. The compressed snapshots preserve the original IDs and
+chain-specific data. They exclude deployment metadata and live counters. On the first Ethereum mainnet block of each
+public indexer, the `IndexerInfo` handler restores 21,909 stream records or 11 airdrop records. The analytics preset
+restores 13,443 records, merges historical fees and collections into daily totals and deduplicates monthly users across
+chains. Replay requires no Blast RPC, metadata lookups or price requests.
+
+To rebuild the snapshots from the original exports, run `pnpm tsx scripts/snapshot-blast.ts <export-directory>` from the
+repository root. The script reads `airdrops.json`, `analytics.json` and `streams.json`, validates the block and entity
+fields, and tags `BigInt` and `Timestamp` values using each tracked Envio schema. Run
+`just test tests/envio/blast.test.ts` to check the packaged data.
+
 ## Envio Cloud releases
 
 The internal CLI uses the existing `envio-cloud` login for `sablier-labs`. Local targets map to Cloud projects as
