@@ -70,7 +70,7 @@
     "dotenv": "^17.4.1",
     "effect": "^3.21.3",
     "envio": "3.15.0",
-    "envio-cloud": "1.2.0",
+    "envio-cloud": "1.4.1",
     "graphql": "^16.13.2",
     "graphql-request": "^7.4.0",
     "graphql-tag": "^2.12.6",
